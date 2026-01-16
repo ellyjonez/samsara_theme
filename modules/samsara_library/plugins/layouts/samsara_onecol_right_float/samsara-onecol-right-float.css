@@ -1,0 +1,9 @@
+#onecol_right {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+#onecol_right .inner {
+  margin: 2em;
+}

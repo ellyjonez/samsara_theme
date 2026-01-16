@@ -1,0 +1,8 @@
+#onecol_left {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+#onecol_left .inner {
+  margin: .5em 3em;
+}

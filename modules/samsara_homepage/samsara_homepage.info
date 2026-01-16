@@ -1,0 +1,5 @@
+name = Samsara Homepage
+description = Updates for Samsara Homepage
+core = 7.x
+package = Samsara
+dependencies[] = page_manager

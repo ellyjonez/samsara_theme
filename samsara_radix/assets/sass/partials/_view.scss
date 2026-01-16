@@ -1,0 +1,179 @@
+// Styles for Views
+// --------------------------------------------------
+
+.view-videos,
+.view-homepage-updates {
+  .video,
+  .file-video {
+    position: relative;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  .play-button {
+    color: $white;
+    position: absolute;
+    z-index: 99;
+    top: 32%;
+    left: 44%;
+    cursor: pointer;
+    i {
+      font-size: 3em;
+      opacity: .7;
+      text-shadow: 1px 1px 2px rgba(50, 50, 50, 1);
+    }
+  }
+}
+
+.view-videos{
+  h3 {
+    margin: 8px 5px;
+    padding: 0;
+    text-transform: none;
+    color: $gray-dark;
+  }
+}
+
+.view-about-photo-grid {
+  img {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.view-samsara-credits {
+  h3 {
+    margin: 0;
+  }
+  .thumbnail {
+    padding: 15px;
+  }
+}
+
+// Map browsing stills
+// --------------------------------
+
+.view-samsara-locations-stills {
+  .col-sm-6, .col-xs-6 {
+    padding: 0;
+    margin: 0;
+  }
+  .thumbnail {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+  }
+}
+
+// Styles for Leaflet Maps
+// -------------------------------
+
+#leaflet-map {
+  .leaflet-popup-pane {
+    .leaflet-popup-content-wrapper {
+      background: transparent url(../images/bg-transparent.png) repeat !important;
+      border: none;
+      font-family: $font-family-sans-serif;
+      border-radius: 3px;
+      h2 {
+        font-family: $font-family-sans-serif;
+        margin: -14px -20px -14px;
+        padding: 10px 20px;
+        background: $black;
+        a:link, a:visited {
+          color: $orange;
+        }
+      }
+      a {
+        display: block;
+        color: $yellowLight;
+        font-size: 1em;
+      }
+      .more a {
+        text-align:right;
+        &:after {
+          font-family: FontAwesome;
+          content: "\f0da";
+          color: $yellowLight;
+          font-size: 10px;
+          margin-left: 3px;
+        }
+      }
+      .images {
+        clear: both;
+        margin: 30px 0 0 0;
+      }
+    }
+    img {
+      width: 100%;
+      height: auto;
+      margin-bottom: 10px;
+      min-width: 240px;
+    }
+    .leaflet-popup-tip {
+      background: $gray-darkest;
+    }
+  }
+  .leaflet-control-attribution {
+    display: none;
+  }
+  @media (max-width: $screen-xs) {
+    height: 300px;
+  }
+}
+
+// Baraka Page stills view
+// --------------------------
+
+.view-baraka-about-photo-grid {
+  h3 {
+    margin: 0;
+  }
+}
+
+// Locations List Browse
+
+.view-samsara-filming-locations,
+.view-baraka-filming-locations {
+  h3 {
+    padding: 0 10px;
+    border-bottom: 1px solid $gray-light;
+    margin-bottom: 0;
+  }
+  .views-row {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .thumbnail {
+    background: none;
+  }
+  a {
+    cursor: pointer;
+    font-family: $font-family-serif;
+    color: $gray;
+  }
+}
+
+// Locations Images Browse
+
+.view-samsara-locations-by-image,
+.view-baraka-browse-locations-by-image {
+  .views-row {
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 0;
+    min-height: 0 !important;
+  }
+  a {
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+  }
+  img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 2px;
+  }
+}

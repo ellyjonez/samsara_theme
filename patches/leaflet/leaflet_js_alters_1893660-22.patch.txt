@@ -1,0 +1,505 @@
+From 8654d9ef617e34432bf78a686865bfe01f447283 Mon Sep 17 00:00:00 2001
+From: Alexandru Croitor <alexandru.croitor@wearepropeople.com>
+Date: Mon, 15 Dec 2014 15:13:37 +0200
+Subject: [PATCH] Issue #1893660 by das-peter: Refactor leaflet.drupal.js to
+ allow other modules to extend and hook into map creation.
+
+---
+ leaflet.drupal.api.js | 191 +++++++++++++++++++++++++++++++++++++++++++++++
+ leaflet.drupal.js     | 202 +++++++++++++++++++++++++++++---------------------
+ 2 files changed, 307 insertions(+), 86 deletions(-)
+ create mode 100644 leaflet.drupal.api.js
+
+diff --git a/leaflet.drupal.api.js b/leaflet.drupal.api.js
+new file mode 100644
+index 0000000..db0552b
+--- /dev/null
++++ b/leaflet.drupal.api.js
+@@ -0,0 +1,191 @@
++/**
++ * Documents the JS hooks.
++ */
++
++/**
++ * The settings object stored here Drupal.settings.leaflet contains following
++ * data:
++ * - lMap: The Leaflet map object..
++ * - mapId: The id of the map html object.
++ * - map: Object with the original settings and leaflet instances:
++ * -- layers: The configured layers.
++ * -- lLayers: The leaflet layers created.
++ * -- settings: The map settings.
++ * -- description:
++ * -- mapId: The id of the map html object.
++ */
++
++/**
++ * Allows to adjust settings before the map is created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - mapId: The id of the map html object.
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.init', function(event, data) {
++});
++
++/**
++ * Allows to adjust the just prepared map object.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.map_prepared', function(event, data) {
++});
++
++/**
++ * Allows to adjust the layers before they are created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - layers: The configured layers Map Object
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.layers_prepare', function(event, data) {
++});
++
++/**
++ * Allows to adjust a layer before it's created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - layer: The layer to create.
++ *   - key: The key of the layer.
++ *
++ * @return bool
++ *   Return false to skip creating this layer.
++ */
++$(document).bind('leaflet.layer_create', function(event, data) {
++  // Skip creating a layer.
++  if (data.layer) {
++    return false;
++  }
++});
++
++/**
++ * Allows to adjust a layer after it's created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - lLayer: Leaflet Layer Object
++ *   - layer: The layer to create.
++ *   - key: The key of the layer.
++ */
++$(document).bind('leaflet.layer_alter', function(event, data) {
++});
++
++/**
++ * Allows to adjust the layers after the standard processing is done.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - lLayers: Leaflet Layer Objects
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.layers_alter', function(event, data) {
++});
++
++/**
++ * Allows to adjust the features before they are created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - features: Array with the configured features.
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.features_prepare', function(event, data) {
++});
++
++/**
++ * Allows to adjust a feature before it's created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - feature: The feature configuration.
++ *   - lMap: Leaflet map object.
++ *
++ * @return bool
++ *   Return false to skip creating this feature.
++ */
++$(document).bind('leaflet.feature_create', function(event, data) {
++  // Adjust values of the feature.
++  data.feature.label = Drupal.t('Customized Feature Label');
++  data.feature.lat =47.0099999;
++  data.feature.lon =7.3308404;
++});
++
++/**
++ * Allows to adjust a feature after it's created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - lFeature: The Leaflet feature object.
++ *   - feature: The feature configuration..
++ *   - lMap: Leaflet map object.
++ */
++$(document).bind('leaflet.feature_alter', function(event, data) {
++});
++
++/**
++ * Allows to adjust a feature after it's created.
++ *
++ * @deprecated in favor of leaflet.feature_alter
++ */
++$(document).bind('leaflet.feature', function(event, lFeature, feature) {
++});
++
++/**
++ * Allows to adjust features after they are created.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - features: Array with the configured features.
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.features_alter', function(event, data) {
++});
++
++/**
++ * Allows to alter the whole map after it's processed.
++ *
++ * @param object event
++ * @param object data
++ *   Data to handle:
++ *   - map: The settings object from Drupal.settings.leaflet.
++ *   - lMap: Leaflet map object.
++ *   - mapId: The id of the map html object
++ *   - settings: Settings from Drupal.settings.leaflet.
++ */
++$(document).bind('leaflet.map_alter', function(event, data) {
++});
++
++/**
++ * Allows to alter the whole map after it's processed.
++ *
++ * @deprecated in favor of leaflet.map_alter
++ */
++$(document).bind('leaflet.map', function(event, map, lMap) {
++});
+diff --git a/leaflet.drupal.js b/leaflet.drupal.js
+index 80c1a4c..fcb36ef 100644
+--- a/leaflet.drupal.js
++++ b/leaflet.drupal.js
+@@ -16,42 +16,55 @@
+           settings[setting] = this.map.settings[setting];
+         }
+ 
++        // Trigger leaflet.init.
++        $(document).trigger('leaflet.init', [{mapId: this.mapId, settings: settings}]);
++
+         // instantiate our new map
+         var lMap = new L.Map(this.mapId, settings);
+         lMap.bounds = [];
+ 
++        // Trigger leaflet.map_prepared.
++        $(document).trigger('leaflet.map_prepared', [{lMap: lMap, mapId: this.mapId, settings: settings}]);
++
++        $(document).trigger('leaflet.layers_prepare', [{layers: this.map.layers, lMap: lMap, mapId: this.mapId, settings: settings}]);
+         // add map layers
+-        var layers = {}, overlays = {};
++        var layers = {}, overlays = {}, map_layer;
+         var i = 0;
+         for (var key in this.map.layers) {
+           var layer = this.map.layers[key];
+-          var map_layer = Drupal.leaflet.create_layer(layer, key);
+-
+-          layers[key] = map_layer;
+-
+-          // keep the reference of first layer
+-          // Distinguish between "base layers" and "overlays", fallback to "base"
+-          // in case "layer_type" has not been defined in hook_leaflet_map_info()
+-          layer.layer_type = (typeof layer.layer_type === 'undefined') ? 'base' : layer.layer_type;
+-          // as written in the doc (http://leafletjs.com/examples/layers-control.html)
+-          // Always add overlays layers when instantiate, and keep track of
+-          // them for Control.Layers.
+-          // Only add the very first "base layer" when instantiating the map
+-          // if we have map controls enabled
+-          switch (layer.layer_type) {
+-            case 'overlay':
+-              lMap.addLayer(map_layer);
+-              overlays[key] = map_layer;
+-              break;
+-            default:
+-              if (i === 0 || !this.map.settings.layerControl) {
++          if (map_layer = Drupal.leaflet.create_layer(layer, key)) {
++            layers[key] = map_layer;
++
++            // keep the reference of first layer
++            // as written in the doc (http://leafletjs.com/examples/layers-control.html)
++            // "Also note that when using multiple base layers, only one of them should be added to the map at instantiation, but all of them should be present in the base layers object when creating the layers control."
++            if (i == 0) {
++              // flag the first layer as the default layer.
++              var default_key = key;
++            }
++            i++;
++            // Distinguish between "base layers" and "overlays", fallback to "base"
++            // in case "layer_type" has not been defined in hook_leaflet_map_info()
++            layer.layer_type = (typeof layer.layer_type === 'undefined') ? 'base' : layer.layer_type;
++            // as written in the doc (http://leafletjs.com/examples/layers-control.html)
++            // Always add overlays layers when instantiate, and keep track of
++            // them for Control.Layers.
++            // Only add the very first "base layer" when instantiating the map
++            // if we have map controls enabled
++            switch (layer.layer_type) {
++              case 'overlay':
+                 lMap.addLayer(map_layer);
+-                i++;
+-              }
+-              layers[key] = map_layer;
+-              break;
++                overlays[key] = map_layer;
++                break;
++              default:
++                if (i === 0 || !this.map.settings.layerControl) {
++                  lMap.addLayer(map_layer);
++                  i++;
++                }
++                layers[key] = map_layer;
++                break;
++            }
+           }
+-          i++;
+         }
+         // We loop through the layers once they have all been created to connect them to their switchlayer if necessary.
+         var switchEnable = false;
+@@ -67,10 +80,15 @@
+ 
+         // keep an instance of leaflet layers
+         this.map.lLayers = layers;
++        // Trigger leaflet.layers_alter.
++        $(document).trigger('leaflet.layers_alter', [{lLayers: this.map.lLayers, lMap: lMap, mapId: this.mapId, settings: settings}]);
+ 
+         // keep an instance of map_id
+         this.map.map_id = this.mapId;
+ 
++        // Trigger leaflet.features_prepare
++        $(document).trigger('leaflet.features_prepare', [{features: this.features, lMap: lMap, mapId: this.mapId, settings: settings}]);
++
+         // add features
+         for (i = 0; i < this.features.length; i++) {
+           var feature = this.features[i];
+@@ -81,14 +99,10 @@
+             var lGroup = new L.LayerGroup();
+             for (var groupKey in feature.features) {
+               var groupFeature = feature.features[groupKey];
+-              lFeature = leaflet_create_feature(groupFeature, lMap);
+-              if (groupFeature.popup) {
+-                lFeature.bindPopup(groupFeature.popup);
++              if (lFeature = Drupal.leaflet.leaflet_create_feature(groupFeature, lMap)) {
++                lGroup.addLayer(lFeature);
+               }
+-              lGroup.addLayer(lFeature);
+ 
+-              // Allow others to do something with the feature within a group.
+-              $(document).trigger('leaflet.feature', [lFeature, feature]);
+             }
+ 
+             // add the group to the layer switcher
+@@ -97,19 +111,15 @@
+             lMap.addLayer(lGroup);
+           }
+           else {
+-            lFeature = leaflet_create_feature(feature, lMap);
+-            lMap.addLayer(lFeature);
+-
+-            if (feature.popup) {
+-              lFeature.bindPopup(feature.popup);
++            if (lFeature = Drupal.leaflet.leaflet_create_feature(feature, lMap)) {
++              lMap.addLayer(lFeature);
+             }
+-
+-            // Allow others to do something with the feature.
+-            $(document).trigger('leaflet.feature', [lFeature, feature]);
+           }
+-
+         }
+ 
++        // Trigger leaflet.features_alter
++        $(document).trigger('leaflet.features_alter', [{features: this.features, lMap: lMap, mapId: this.mapId, settings: settings}]);
++
+         // add layer switcher
+         if (this.map.settings.layerControl) {
+           lMap.addControl(new L.Control.Layers(layers, overlays));
+@@ -138,61 +148,23 @@
+ 
+         // allow other modules to get access to the map object using jQuery's trigger method
+         $(document).trigger('leaflet.map', [this.map, lMap]);
++        $(document).trigger('leaflet.map_alter', [{map: this.map, lMap: this.lMap, mapId: this.mapId, settings: settings}]);
+ 
+         // Destroy features so that an AJAX reload does not get parts of the old set.
+         // Required when the View has "Use AJAX" set to Yes.
+         this.features = null;
+       });
+-
+-      function leaflet_create_feature(feature, lMap) {
+-        var lFeature;
+-        switch (feature.type) {
+-          case 'point':
+-            lFeature = Drupal.leaflet.create_point(feature, lMap);
+-            break;
+-          case 'linestring':
+-            lFeature = Drupal.leaflet.create_linestring(feature, lMap);
+-            break;
+-          case 'polygon':
+-            lFeature = Drupal.leaflet.create_polygon(feature, lMap);
+-            break;
+-          case 'multipolygon':
+-          case 'multipolyline':
+-            lFeature = Drupal.leaflet.create_multipoly(feature, lMap);
+-            break;
+-          case 'json':
+-            lFeature = Drupal.leaflet.create_json(feature.json, lMap);
+-            break;
+-          case 'popup':
+-            lFeature = Drupal.leaflet.create_popup(feature, lMap);
+-            break;
+-          case 'circle':
+-            lFeature = Drupal.leaflet.create_circle(feature, lMap);
+-            break;
+-        }
+-
+-        // assign our given unique ID, useful for associating nodes
+-        if (feature.leaflet_id) {
+-          lFeature._leaflet_id = feature.leaflet_id;
+-        }
+-
+-        var options = {};
+-        if (feature.options) {
+-          for (var option in feature.options) {
+-            options[option] = feature.options[option];
+-          }
+-          lFeature.setStyle(options);
+-        }
+-
+-        return lFeature;
+-      }
+-
+     }
+   };
+ 
+   Drupal.leaflet = {
+ 
+     create_layer: function (layer, key) {
++      // Trigger leaflet.layer_create.
++      if ($(document).trigger('leaflet.layer_create', [{layer: layer, key: key}]) === false) {
++        return false;
++      }
++
+       // Use a Zoomswitch Layer extension to enable zoom-switch option.
+       var map_layer = new L.TileLayerZoomSwitch(layer.urlTemplate);
+       map_layer._leaflet_id = key;
+@@ -217,6 +189,8 @@
+           }, this.options));
+         };
+       }
++      // Trigger leaflet.layer_alter.
++      $(document).trigger('leaflet.layer_alter', [{lLayer: map_layer, layer: layer, key: key}]);
+       return map_layer;
+     },
+ 
+@@ -238,7 +212,7 @@
+       lMap.bounds.push(latLng);
+       var lMarker;
+ 
+-      if (marker.html) {
++      if (typeof(marker.html) !== 'undefined' && marker.html !== false) {
+         if (marker.html_class) {
+           var icon = new L.DivIcon({html: marker.html, className: marker.html_class});
+         }
+@@ -383,6 +357,62 @@
+       if (lMap.bounds.length > 0) {
+         lMap.fitBounds(new L.LatLngBounds(lMap.bounds));
+       }
++    },
++
++    leaflet_create_feature: function (feature, lMap) {
++      // Trigger leaflet.feature_create.
++      if ($(document).triggerHandler('leaflet.feature_create', [{feature: feature, lMap: lMap}])) {
++        return false;
++      }
++
++      var lFeature;
++      switch (feature.type) {
++        case 'point':
++          lFeature = Drupal.leaflet.create_point(feature, lMap);
++          break;
++        case 'linestring':
++          lFeature = Drupal.leaflet.create_linestring(feature, lMap);
++          break;
++        case 'polygon':
++          lFeature = Drupal.leaflet.create_polygon(feature, lMap);
++          break;
++        case 'multipolygon':
++        case 'multipolyline':
++          lFeature = Drupal.leaflet.create_multipoly(feature, lMap);
++          break;
++        case 'json':
++          lFeature = Drupal.leaflet.create_json(feature.json, lMap);
++          break;
++        case 'popup':
++          lFeature = Drupal.leaflet.create_popup(feature, lMap);
++          break;
++        case 'circle':
++          lFeature = Drupal.leaflet.create_circle(feature, lMap);
++          break;
++      }
++
++      // assign our given unique ID, useful for associating nodes
++      if (feature.leaflet_id) {
++        lFeature._leaflet_id = feature.leaflet_id;
++      }
++
++      var options = {};
++      if (feature.options) {
++        for (var option in feature.options) {
++          options[option] = feature.options[option];
++        }
++        lFeature.setStyle(options);
++      }
++
++      if (feature.popup) {
++        lFeature.bindPopup(feature.popup);
++      }
++
++      // Trigger leaflet.feature_alter.
++      $(document).trigger('leaflet.feature', [lFeature, feature]);
++      $(document).trigger('leaflet.feature_alter', [{lFeature: lFeature, feature: feature, lMap: lMap}]);
++
++      return lFeature;
+     }
+   };
+ 
+-- 
+2.1.0
+

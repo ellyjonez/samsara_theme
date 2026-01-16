@@ -1,0 +1,7 @@
+<?php
+/**
+ * @file
+ * Code for the Screenings feature.
+ */
+
+include_once 'samsara_screenings.features.inc';

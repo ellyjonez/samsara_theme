@@ -1,0 +1,11 @@
+// Styles for Leaflet Maps
+// -------------------------------
+
+#leaflet-map {
+  .leaflet-popup-pane {
+    .leaflet-popup-content-wrapper {
+      border: none;
+      background: $black;
+    }
+  }
+}

@@ -1,0 +1,43 @@
+#popup{
+	color:#FFF;
+}
+
+#popup_close{
+	right:2px !important;
+	top:15px !important;
+}
+.olPopupCloseBox {
+	background:none !important;
+}
+
+/*
+.olPopupCloseBox {
+    background:  url("../images/map_icons/close_default.png") no-repeat scroll -5px -5px transparent !important;
+    cursor: pointer;
+	padding:19px;
+}
+
+
+.olPopupCloseBox:hover {
+    background: url("../images/map_icons/close_hover.png") no-repeat scroll -5px -5px transparent !important;
+}*/
+
+
+.olFramedCloudPopupContent {
+    padding: 5px 2px 5px 5px !important;
+}
+
+.openlayers-tooltip-name{
+	font-size:20px;
+	margin:-5px 0 20px 0;
+}
+
+.openlayers-tooltip-name a{
+	color:#DA9315;
+}
+
+#popup_FrameDecorationDiv_1,
+#popup_FrameDecorationDiv_3{
+	width:0px !important;
+}
+

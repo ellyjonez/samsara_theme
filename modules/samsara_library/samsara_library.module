@@ -1,0 +1,42 @@
+<?php
+
+/**
+ * Implementation of hook_ctools_plugin_dierctory() to let the system know
+ * we implement task and task_handler plugins.
+ */
+function samsara_library_ctools_plugin_directory($module, $plugin) {
+  return 'plugins/' . $plugin;
+}
+
+/**
+ * Implementation of hook_cron(). wrong named for now so it won't run
+ */ 
+function samsaraa_library_cron() {
+  return theater_refresh();
+}
+
+function theater_hit() {
+  // create a new cURL resource
+  $ch = curl_init();
+
+  // set URL and other appropriate options
+  curl_setopt($ch, CURLOPT_URL, "http://www.oscilloscope.net/theaters_app/samsara.php");
+  curl_setopt($ch, CURLOPT_HEADER, 0);
+
+  // grab URL and pass it to the browser
+  $curl = curl_exec($ch);
+
+  // close cURL resource, and free up system resources
+  curl_close($ch);
+  
+  return $curl;
+}
+
+function theater_refresh() {
+
+  $theater = theater_hit();
+  if (isset($theater)) {
+   watchdog("theater import", "refreshed theater feed", WATCHDOG_NOTICE);
+  }
+}
+

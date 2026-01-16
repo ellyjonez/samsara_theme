@@ -1,0 +1,179 @@
+// Styles for main layout
+// --------------------------------------------------
+
+#header {
+  background: $black;
+  margin-bottom: 2em;
+  position: relative;
+  z-index: 999;
+  @include box-shadow(0 0 3px lighten($black, 30%));
+  .container-fluid {
+    margin: 0 .5em;
+    @media (max-width: $screen-sm) {
+      margin: 0;
+    }
+    #logo {
+      width: 240px;
+      height: 53px;
+      background: url('../../logo.png') no-repeat;
+      text-indent: -2000px;
+      @media (max-width: $screen-md) {
+        width: 200px;
+        background-size: contain;
+      }
+    }
+  }
+  .navbar {
+    margin-top: .5em;
+    margin-bottom: .5em;
+  }
+}
+
+#main-wrapper {
+  #main {
+    margin: 0 5%;
+    @media (max-width: $screen-sm) {
+      margin: 0;
+    }
+  }
+}
+.node-type-location {
+  #header,
+  #main-wrapper #main {
+    margin: 0;
+  }
+}
+
+#footer {
+  background: $black;
+  margin: 0;
+  padding: 1em 0 5em;
+  .field-name-field-logos {
+    > .field-items > .field-item {
+      width: 20%;
+      float: left;
+      @media (max-width: $screen-sm) {
+        width: 49%;
+        float: left;
+      }
+    }
+  }
+}
+
+// Hide footer
+.page-samsara-locations,
+.page-baraka-locations,
+.node-type-location {
+  #footer {
+    display: none;
+  }
+}
+
+
+.page-header {
+  border: none;
+}
+
+.radix-layouts-slider,
+.radix-layouts-content {
+  h1 {
+    margin-top: 0;
+  }
+  .panel-panel-inner {
+      margin-right: 3.5em;
+      @media (max-width: $screen-sm) {
+        margin-right: 0;
+      }
+  }
+}
+
+// Floating sidebar pages
+
+.panel-layout-samsara_onecol_right_float {
+  .container-fluid {
+    margin: 0;
+    padding: 0;
+  }
+  .col-under {
+    margin-right: 0;
+    margin-bottom: 0;
+    background: $taupe;
+    padding-right: 0;
+    padding-left: 0;
+    @media (max-width: $screen-xs) {
+      height: 300px;
+    }
+  }
+  .col-over {
+    background: $yellowLight;
+    -webkit-box-shadow: -2px 0px 3px 1px rgba(67,67,56,0.46);
+    -moz-box-shadow: -2px 0px 3px 1px rgba(67,67,56,0.46);
+    box-shadow: -2px 0px 3px 1px rgba(67,67,56,0.46);
+    padding-right: 0;
+    padding-left: 0;
+    overflow: auto;
+  }
+  &:after {
+    display: table;
+  }
+}
+
+// Responsive images
+
+img {
+  display: block;
+  height: auto;
+  vertical-align: middle;
+  border: 0;
+  page-break-inside: avoid;
+  max-width: 100% !important;
+}
+
+
+// Captions
+
+div.caption {
+  clear: both;
+  margin: 0 0 1em 0;
+  padding: 1em 0;
+  .caption-inner {
+    background: none;
+    border:  none;
+    font-size: 0.857em;
+    color: $gray-dark;
+    padding: 0;
+    margin: 0;
+    text-align: right;
+  }
+  p {
+    margin: 0.25em 0;
+  }
+  img, object {
+    display: block;
+    margin-bottom: 5px;
+  }
+  .caption-left {
+    float: left;
+    margin: 10px 10px 10px 0;
+  }
+  .caption-right {
+    float: right;
+    margin: 10px 0 10px 10px;
+  }
+  .caption-center {
+    display: block;
+    text-align: center;
+  }
+  .caption-inner {
+     display: inline-block;
+  }
+}
+
+// Fix row bug
+
+.page-node {
+  .row {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}

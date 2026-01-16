@@ -1,0 +1,58 @@
+.panel-samsara-2col-3col .panel-top-left,
+.panel-samsara-2col-3col .panel-top-right { 
+    float: left;
+    margin-left: 0;
+}
+.panel-samsara-2col-3col .panel-top-left {
+      width: 610px;
+}
+.panel-samsara-2col-3col .panel-top-left .inside {
+      width: 590px;
+}
+.panel-samsara-2col-3col .panel-top-right{
+	width:300px;
+	margin:0 0 0 20px;
+}
+.panel-samsara-2col-3col .panel-top-left p{
+	width:600px;
+}
+.panel-samsara-2col-3col .center-wrapper-top {
+    margin-bottom:30px;  
+}
+.panel-samsara-2col-3col .center-wrapper .panel-panel{
+	width:300px;	
+ 	float:left;
+ 	margin-left:20px;
+}
+.panel-samsara-2col-3col .center-wrapper .panel-col-first{
+	margin:0;
+}
+
+/*Admin Stuff */
+
+.panel-admin.panel-samsara-2col-3col {
+	width:100%;
+	margin:0;
+}
+.panel-admin.panel-samsara-2col-3col .center-wrapper .panel-col{
+	width:33%;
+	border:none;
+	margin:0;
+	float:left;
+}
+.panel-admin.panel-samsara-2col-3col .center-wrapper .panel-col .inside{
+	margin:0;
+	border:none;
+	padding:0;
+}
+.panel-admin.panel-samsara-2col-3col .center-wrapper-top .panel-col{
+	width:49%;
+	border:none;
+	margin:0;
+	float:left;
+}
+.panel-admin.panel-samsara-2col-3col .center-wrapper-top .panel-col .inside{
+	margin:0;
+	border:none;
+	padding:0;
+}

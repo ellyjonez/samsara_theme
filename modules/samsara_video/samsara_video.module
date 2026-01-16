@@ -1,0 +1,14 @@
+<?php
+/**
+ * @file
+ * Code for the Samsara Video feature.
+ */
+
+include_once 'samsara_video.features.inc';
+
+/**
+ * Implements hook_init().
+ */
+function samsara_video_init() {
+  
+}

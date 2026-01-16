@@ -1,0 +1,14 @@
+name = Samsara Minimal Sub Theme
+description = Samsara sub theme for facebook pages
+core = 7.x
+engine = phptemplate
+base theme = samsara_html5
+
+; Regions
+
+regions[content] = Content
+
+
+; Styles
+
+stylesheets[all][] = css/samsara_sub.css

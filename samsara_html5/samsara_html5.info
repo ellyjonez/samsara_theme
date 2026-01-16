@@ -1,0 +1,37 @@
+name = Samsara Theme (HTML5)
+description = Samsara theme as a subtheme of HTML5 Base.
+core = 7.x
+engine = phptemplate
+base theme = html5_base
+
+; Regions
+regions[header] = Header
+regions[fullscreen] = Fullscreen
+regions[highlighted] = Highlighted
+regions[help] = Help
+regions[content] = Content
+regions[post_content_first] = Post Content first
+regions[post_content_second] = Post Content second
+regions[sidebar_first] = Sidebar first
+regions[sidebar_second] = Sidebar second
+regions[page_top] = Page top
+regions[page_bottom] = Page bottom
+regions[footer] = Footer
+
+; Styles
+
+stylesheets[all][] = css/reset.css
+stylesheets[all][] = css/nice_menus_default.css
+stylesheets[all][] = css/html-elements.css
+stylesheets[all][] = css/popup.css
+stylesheets[all][] = css/samsara.css
+stylesheets[print][] = css/print.css
+
+; Libraries (jScrollPane)
+scripts[] = js/libs/jscrollpane/jquery.mousewheel.js
+scripts[] = js/libs/jscrollpane/jquery.jscrollpane.min.js
+stylesheets[all][] = js/libs/jscrollpane/jquery.jscrollpane.css
+stylesheets[all][] = js/libs/jscrollpane/jquery.jscrollpane.samsara.css
+
+; Scripts
+scripts[] = js/samsara.js

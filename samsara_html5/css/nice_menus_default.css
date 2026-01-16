@@ -1,0 +1,141 @@
+/*
+  This is the default layout template for nice menus, and will provide
+  a starting point for the look of your menus. To customize, it's
+  recommended to create a custom CSS file using this file as a template,
+  then configure the module to use your custom CSS file
+  (this is done in the global settings tab of the theme administration.)
+
+  See README.txt and the handbook page (http://drupal.org/node/185543)
+  for more information on using the CSS.
+*/
+
+/******************************
+ Global CSS for ALL menu types
+******************************/
+
+ul.nice-menu,
+ul.nice-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+ul.nice-menu li {
+  border-top: 0;
+  float: left; /* LTR */
+}
+
+ul.nice-menu a {
+  padding: 0 8px;
+  line-height:50px;
+  height:50px;
+  display:block;
+  text-indent:-9999px;
+  background:#000;
+  width:60px;
+  text-transform:uppercase;
+  color:#FFF;
+  font-weight:500;
+  font-family: prenton,sans-serif;
+  font-size:14px;
+}
+
+ul.nice-menu ul {
+  top: 50px;
+  left: 0px; /* LTR */
+  border: 0;
+  margin-right: 0; /* LTR */
+}
+
+ul.nice-menu ul li {
+  width: 222px;
+}
+
+/******************************
+ HORIZONTAL (down) menus
+******************************/
+
+ul.nice-menu-down {
+  float: left; /* LTR */
+  border: 0;
+  margin:0 0 0 20px !important;
+  list-style-type:none !important;
+}
+
+ul.nice-menu-down li {
+}
+
+ul.nice-menu-down li li {
+  border-top: 0;
+}
+
+ul.nice-menu-down ul {
+  left: -28px; /* LTR */
+  padding:6px 20px 20px;
+  background: url("../images/bg-drop-menu.png") no-repeat scroll -4px -17px transparent;
+}
+
+ul.nice-menu-down  li.menu-405 ul {
+  background: url("../images/bg-drop-menu-baraka.png") no-repeat scroll -5px -17px transparent;
+  left:23px;
+}
+
+ul.nice-menu-down ul li {
+  clear: both;
+}
+
+ul.nice-menu-down li ul li ul {
+  left: 12.5em; /* LTR */
+  top: -1px;
+}
+
+/**
+ * HORIZONTAL (down) menus
+ */
+#header-region ul.nice-menu-down li ul li ul {
+  left: 12.5em; /* LTR */
+  top: -1px;
+}
+
+
+/*Samsara Specific Styles */
+
+ul.nice-menu li.menu-243 a{
+  background: #000 url('../images/bg-menu-samsara.png') no-repeat 10px 10px;
+  width:165px;
+}
+
+ul.nice-menu li.menu-405 a{
+  background: #000 url('../images/bg-menu-baraka.png') no-repeat;
+  width:210px;
+}
+
+ul.nice-menu li.menuparent ul a{
+  background:#000;
+  width:auto;
+  text-indent:0;
+  padding-left:20px;
+  line-height:37px;
+  height:37px;
+}
+
+ul.nice-menu li.menuparent ul a:hover{
+  color:#DA9315;
+  text-decoration:none;
+}
+
+ul.nice-menu-down li li.last a{
+  -moz-border-radius:0 0 15px 15px;
+  -webkit-border-radius:0 0 15px 15px;
+  border-radius:0 0 15px 15px;
+  behavior: url(http://dev.samsara.gotpantheon.com/sites/all/themes/samsara_html5/css/PIE.htc);
+}
+
+ul.nice-menu li.menu-405 ul li a{
+  background:none;
+} 
+
+ul.nice-menu li.menu-405 ul li a:hover{
+    background:#DA9315;
+}
+

@@ -1,0 +1,96 @@
+diff --git a/leaflet.formatters.inc b/leaflet.formatters.inc
+index 1c53a21..0014d95 100644
+--- a/leaflet.formatters.inc
++++ b/leaflet.formatters.inc
+@@ -104,7 +104,7 @@ function leaflet_field_formatter_settings_form($field, $instance, $view_mode, $f
+       $field_options[$fieldname] = $fieldname;
+     }
+     $fieldpath = 'fields[' . $field['field_name'] . '][settings_edit_form][settings]';
+-    $element['popup'] = leaflet_form_elements('popup', $settings, array('path' => $fieldpath));
++    $element['popup'] = leaflet_form_elements('popup', $settings, array('path' => $fieldpath, 'fields' => $field_options));
+     $element['zoom'] = leaflet_form_elements('zoom', $settings);
+     $element['icon'] = leaflet_form_elements('icon', $settings, array('path' => $fieldpath, 'fields' => $field_options));
+     $element['vector_display'] = leaflet_form_elements('vector_display', $settings, array('path' => $fieldpath));
+@@ -453,16 +453,16 @@ function leaflet_token_replace(&$subject, $key, $data = array()) {
+ 
+ /**
+  * Helper function to standardize forms between views and field formatters.
+- * 
++ *
+  * $group - String
+  *  The name of the group element to generate.
+- * 
++ *
+  * $settings - Array
+  *  Current form settings (for defaults, etc)
+- * 
++ *
+  * $options - Array
+  *  Special options needed for this form element, if necessary.
+- * 
++ *
+  * Return - A fully loaded form element.
+  */
+ function leaflet_form_elements($group, $settings, $options = NULL) {
+@@ -482,6 +482,20 @@ function leaflet_form_elements($group, $settings, $options = NULL) {
+         '#type' => 'checkbox',
+         '#default_value' => $settings[$group]['show'],
+       );
++      $form_element['popupType'] = array(
++        '#type' => 'radios',
++        '#title' => t('Popup type'),
++        '#default_value' => isset($settings[$group]['popupType']) ? $settings[$group]['popupType'] : 'text',
++        '#states' => array(
++          'visible' => array(
++            ':input[name="' . $options['path'] . '[popup][show]"]' => array('checked' => TRUE),
++          ),
++        ),
++        '#options' => array(
++          'text' => "Text",
++          'field' => "Image field",
++        ),
++      );
+       $form_element['text'] = array(
+         '#title' => t('Popup text'),
+         '#description' => t('Enter the text for the popup. Tokens are supported.'),
+@@ -491,6 +505,40 @@ function leaflet_form_elements($group, $settings, $options = NULL) {
+           'visible' => array(
+             ':input[name="' . $options['path'] . '[popup][show]"]' => array('checked' => TRUE),
+           ),
++          'enabled' => array(
++            ':input[name="' . $options['path'] . '[popup][popupType]"]' => array('value' => 'text'),
++          ),
++        ),
++      );
++      $form_element['popupField'] = array(
++        '#type' => 'select',
++        '#title' => t('Popup field'),
++        '#description' => t('Field to use as popup.'),
++        '#options' => array_merge(array('' => ''), $options['fields']),
++        '#default_value' => isset($settings[$group]['popupField']) ? $settings[$group]['popupField'] : '',
++        '#empty_option' => t('-- Select --'),
++        '#states' => array(
++          'visible' => array(
++            ':input[name="' . $options['path'] . '[popup][show]"]' => array('checked' => TRUE),
++          ),
++          'enabled' => array(
++            ':input[name="' . $options['path'] . '[popup][popupType]"]' => array('value' => 'field'),
++          ),
++        ),
++      );
++      $form_element['popupImageStyle'] = array(
++        '#title' => t('Popup image style'),
++        '#type' => 'select',
++        '#default_value' => isset($settings[$group]['popupImageStyle']) ? $settings[$group]['popupImageStyle'] : '',
++        '#empty_option' => t('None (original image)'),
++        '#options' => image_style_options(FALSE, PASS_THROUGH),
++        '#states' => array(
++          'visible' => array(
++            ':input[name="' . $options['path'] . '[popup][show]"]' => array('checked' => TRUE),
++          ),
++          'enabled' => array(
++            ':input[name="' . $options['path'] . '[popup][popupType]"]' => array('value' => 'field'),
++          ),
+         ),
+       );
+       break;

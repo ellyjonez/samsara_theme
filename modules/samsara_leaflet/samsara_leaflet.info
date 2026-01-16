@@ -1,0 +1,5 @@
+name = Samsara Leaflet
+description = Leaflet customizations for Samsara
+core = 7.x
+package = Samsara
+php = 5.2.4

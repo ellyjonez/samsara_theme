@@ -1,0 +1,4 @@
+name = Samsara Library
+description = Utility Functions for barakasamsara.com
+core = 7.x
+package = "Samsara"

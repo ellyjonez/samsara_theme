@@ -1,0 +1,84 @@
+<?php
+/**
+ * @file
+ * Main module file for the Samsara Maps module.
+ */
+
+/**
+ * Implements hook_ctools_plugins_api().
+ */
+function samsara_maps_ctools_plugin_api($module, $api) {
+  if ($module == "openlayers") {
+    switch ($api) {
+      case 'openlayers_layers':
+        return array('version' => 1);
+
+      case 'openlayers_behaviors':
+        return array('version' => 1);
+
+    }
+  }
+}
+
+/**
+ * Implements hook_openlayers_layers().
+ */
+function samsara_maps_openlayers_layers() {
+  // We put this in code, as we can provide multiple
+  // URLs and increase performance.
+  $layers = array();
+  $openlayers_layers = new stdClass;
+  $openlayers_layers->api_version = 1;
+  $openlayers_layers->name = 'natural-earth-hypso-bathy';
+  $openlayers_layers->title = 'Natural Earth Hypso Bathy';
+  $openlayers_layers->description = 'See http://tiles.mapbox.com/mapbox/map/natural-earth-hypso-bathy';
+  $openlayers_layers->data = array(
+    'base_url' => array(
+      'https://a.tiles.mapbox.com/',
+      'https://b.tiles.mapbox.com/',
+      'https://c.tiles.mapbox.com/',
+    ),
+    'layername' => 'mapbox.natural-earth-hypso-bathy',
+    'baselayer' => TRUE,
+    'type' => 'png',
+    'resolutions' => array(
+      0 => 156543.0339,
+      1 => 78271.51695,
+      2 => 39135.758475,
+      3 => 19567.8792375,
+      4 => 9783.93961875,
+      5 => 4891.96980938,
+      6 => 2445.98490469,
+    ),
+    'wrapDateLine' => TRUE,
+    'projection' => array('900913'),
+    'layer_type' => 'openlayers_layer_type_tms',
+  );
+  $layers[$openlayers_layers->name] = $openlayers_layers;
+  return $layers;
+
+  // Extra code to support potx extractors
+  $potx = array(
+    t('Natural Earth Hypso Bathy'),
+  );
+}
+
+/**
+ * Implements hook_openlayers_behaviors().
+ */
+function samsara_maps_openlayers_behaviors() {
+  return array(
+    'samsara_maps_behavior_feature_event' => array(
+      'api_version' => 1,
+      'title' => t('Samsara Events: Popups and more'),
+      'description' => t('Feature event handling for feature, including popups and rollovers.  These are in one behavior because of how OpenLayers handles events on features.'),
+      'type' => 'layer',
+      'path' => drupal_get_path('module', 'samsara_maps') .'/behaviors',
+      'file' => 'samsara_maps_behavior_feature_event.inc',
+      'behavior' => array(
+        'class' => 'samsara_maps_behavior_feature_event',
+        'parent' => 'openlayers_behavior',
+      ),
+    ),
+  );
+}

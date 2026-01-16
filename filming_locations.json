@@ -1,0 +1,97 @@
+{
+  "_comment": "Template for filming locations - actual data is stored in the Drupal 7 database",
+  "_source": "Data was pulled from Drupal views: leaflet_samsara_locations, leaflet_baraka_locations",
+  "_note": "You will need to export this data from the Drupal database or recreate it manually",
+
+  "films": {
+    "samsara": {
+      "title": "Samsara",
+      "year": 2011,
+      "director": "Ron Fricke",
+      "views_used": [
+        "leaflet_samsara_locations",
+        "view-samsara-filming-locations",
+        "view-samsara-locations-by-image"
+      ]
+    },
+    "baraka": {
+      "title": "Baraka",
+      "year": 1992,
+      "director": "Ron Fricke",
+      "views_used": [
+        "leaflet_baraka_locations",
+        "view-baraka-filming-locations",
+        "view-baraka-browse-locations-by-image"
+      ]
+    }
+  },
+
+  "location_schema": {
+    "_description": "Each location node in Drupal has these fields (based on geofield module)",
+    "fields": {
+      "nid": "Drupal node ID (used for marker linking)",
+      "title": "Location name",
+      "field_address": {
+        "thoroughfare": "Street address",
+        "premise": "Building/unit",
+        "locality": "City",
+        "administrative_area": "State/Province",
+        "postal_code": "ZIP/Postal code",
+        "country": "Country code (e.g., US)",
+        "name_line": "Venue name"
+      },
+      "field_address_location": {
+        "lat": "Latitude",
+        "lng": "Longitude",
+        "geo_type": "Point",
+        "wkt": "POINT(lng lat)"
+      },
+      "body": "Description of the location",
+      "field_image": "Associated image(s)"
+    }
+  },
+
+  "locations": [
+    {
+      "_example": true,
+      "nid": 1,
+      "title": "Example Location - Replace with real data",
+      "film": "samsara",
+      "lat": 0.0,
+      "lng": 0.0,
+      "address": {
+        "venue": "",
+        "city": "",
+        "country": ""
+      },
+      "description": "",
+      "image_url": ""
+    }
+  ],
+
+  "export_instructions": {
+    "option_1_views_data_export": [
+      "1. Enable Views Data Export module in Drupal",
+      "2. Add a JSON display to the leaflet_samsara_locations view",
+      "3. Configure fields: nid, title, geofield (lat/lng), body, image",
+      "4. Export and save as JSON"
+    ],
+    "option_2_database_query": [
+      "Run this SQL query against the Drupal database:",
+      "",
+      "SELECT n.nid, n.title,",
+      "  g.field_address_location_lat as lat,",
+      "  g.field_address_location_lon as lng,",
+      "  b.body_value as description",
+      "FROM node n",
+      "JOIN field_data_field_address_location g ON n.nid = g.entity_id",
+      "LEFT JOIN field_data_body b ON n.nid = b.entity_id",
+      "WHERE n.type = 'location'",
+      "AND n.status = 1;"
+    ],
+    "option_3_drush": [
+      "Use Drush to export nodes:",
+      "drush node-export --type=location --format=json > locations.json"
+    ]
+  }
+}

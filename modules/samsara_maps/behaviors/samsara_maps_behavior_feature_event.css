@@ -1,0 +1,25 @@
+/**
+ * CSS for feature event
+ */
+.samsara-rollover {
+  width: auto;
+  height: auto;
+}
+
+.samsara-rollover-inner {
+  padding: 5px;
+  border: 1px solid #222222;
+  background-color: #DDDDDD;
+  bottom: 0;
+  position: absolute;
+  width: auto;
+  min-width: 200px;
+}
+
+.samsara-rollover-inner-inner {
+  padding: 5px;
+  border: 1px solid #888888;
+  background-color: #AAAAAA;
+  width: auto;
+}
+

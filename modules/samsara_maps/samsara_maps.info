@@ -1,0 +1,8 @@
+name = Samsara Maps
+description = Custom map interactivity for barakasamsara.com
+core = 7.x
+package = "Samsara"
+dependencies[] = openlayers
+
+; Behaviors
+files[] = behaviors/samsara_maps_behavior_feature_event.inc

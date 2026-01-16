@@ -1,0 +1,34 @@
+
+
+.jspContainer{
+	margin-top:10px;
+}
+
+.jspHorizontalBar,
+.jspTrack,
+.jspVerticalBar{
+	background: transparent;
+	width:8px;
+	top:0;
+	right:4px;
+}
+
+.jspDrag
+{
+	background:  #434338;
+
+	-moz-border-radius: 10px;
+	-webkit-border-radius: 10px;
+	border-radius: 10px;
+}
+
+.jspTrack .jspActive,
+.jspTrack .jspHover,
+.jspDrag:hover
+{
+	background: #666;
+}
+
+.jspHorizontalBar{
+	display:none;
+}

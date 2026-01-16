@@ -1,0 +1,79 @@
+<?php
+
+/**
+ * @file
+ *  Homepage updates for Samsara
+ */
+
+/**
+ * Implements hook_init().
+ */
+function samsara_homepage_init() { 
+  //add css
+  drupal_add_css(drupal_get_path('module', 'samsara_homepage') . '/css/samsara_homepage.css');
+  
+  //add js
+  drupal_add_js(libraries_get_path('jquery.cycle') . '/jquery.cycle.all.js');
+  drupal_add_js(drupal_get_path('module', 'samsara_homepage') . '/js/samsara_homepage.js');
+}
+
+/**
+ * Implements hook_ctools_plugin_api().
+ */
+function samsara_homepage_ctools_plugin_api($module, $api) {
+  if ($module == 'page_manager' && $api == 'pages_default') {
+    return array('version' => 1);
+  }
+}
+
+/**
+ * Implementation of hook_ctools_plugin_directory()
+ */
+function samsara_homepage_ctools_plugin_directory($module, $plugin) {
+  return 'plugins/' . $plugin;
+}
+
+/** 
+ * Implementation of hook_entity_info_alter()
+ */
+function samsara_homepage_entity_info_alter(&$entity_info) {
+  $entity_info['fieldable_panels_pane']['bundles']['logos_set'] = array(
+    'label' => t('Logos Set'),
+    'pane category' => t('Custom'),
+    'pane top level' => TRUE,
+    'admin' => array(
+      'path' => 'admin/structure/panels/entity/manage/%fieldable_panels_panes_type',
+      'bundle argument' => 5,
+      'real path' => 'admin/structure/panels/entity/manage/logos_set',
+      'access arguments' => array('administer fieldable panels panes'),
+    ),
+  );
+}
+
+/**
+ * Implements hook_ds_fields_info().
+ */
+function samsara_homepage_ds_fields_info($entity_type) {
+  $fields = array();
+    
+  if ($entity_type == 'field_collection_item') {
+    $fields[$entity_type]['linked_logo'] = array(
+      'title' => t('Linked logo'),
+      'field_type' => DS_FIELD_TYPE_FUNCTION,
+      'ui_limit' => array('field_logos|*'),
+      'function' => 'samsara_homepage_linked_logo_render',
+    );
+  }
+
+  if (!empty($fields)) {
+    return $fields;
+  }
+}
+
+function samsara_homepage_linked_logo_render($field) {
+  $logo = $field['entity'];
+  $image = theme('image', array('path' => $logo->field_logo[LANGUAGE_NONE][0]['uri']));
+  $link = $logo->field_url[LANGUAGE_NONE][0]['url'];
+  
+  return l($image, $link, array('html' => TRUE));
+}

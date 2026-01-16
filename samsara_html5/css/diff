@@ -1,0 +1,355 @@
+diff --git a/sites/all/themes/samsara_html5/css/samsara.css b/sites/all/themes/samsara_html5/css/samsara.css
+index 84a76aa..123803b 100644
+--- a/sites/all/themes/samsara_html5/css/samsara.css
++++ b/sites/all/themes/samsara_html5/css/samsara.css
+@@ -13,7 +13,16 @@
+   right: 0;
+   bottom: 0;
+ }
+-
++/**
++ * Fullscreen Map
++ */
++.fullscreen-container .openlayers-map {
++  position: fixed;
++  top: 0;
++  left: 0;
++  right: 0;
++  bottom: 0;
++}
+ #main-header {
+   position: fixed;
+   top: 0;
+@@ -30,7 +39,6 @@
+ 
+   behavior: url(http://dev.samsara.gotpantheon.com/sites/all/themes/samsara_html5/css/PIE.htc);
+ }
+-
+ #main-section {
+   position: relative;
+   height: 100%;
+@@ -40,20 +48,16 @@
+   right: 0;
+   left: 0;
+   margin: 0 auto;
+-  /* background-color: rgba(255, 255, 255, 0.8); */
+ }
+-
+ .front #main-section{
+ 	background: transparent url('../images/bg-transparent.png');
+ }
+-
+ .page-samsara-credits #main-section,
+ .page-samsara-about #main-section,
+ .page-baraka-credits #main-section,
+ .page-baraka-about #main-section{
+ 	background: transparent url('../images/bg-transparent-white.png');
+ }
+-
+ .non-panels #main-section{
+ 	width:940px;
+ 	margin:0 auto;
+@@ -122,7 +126,7 @@ body.two-sidebars #sidebar-first,
+ 
+ 
+ /**
+- * Fullscreen Map and other map
++ * Fullscreen Maps & Other Maps & PopUp
+  */
+ .fullscreen-container .openlayers-map {
+   position: fixed;
+@@ -131,19 +135,22 @@ body.two-sidebars #sidebar-first,
+   right: 0;
+   bottom: 0;
+ }
+-
+ .openlayers-map img {
+   max-width: inherit;
+ }
+-
+ .openlayers-map .openlayers-popup {
+-  max-width: 295px;
++  width: 300px;
+ }
+-
+ .openlayers-map .olImageLoadError {
+   background-color: transparent !important;
+ }
+-
++.openlayers-tooltip-name {
++  width: 300px;
++}
++.openlayers-tooltip-name a:link,
++.openlayers-tooltip-name a:visited {
++  color: #FFF;
++}
+ /**
+  * This field is used for some popup magic, but no one
+  * cares about it.
+@@ -158,11 +165,9 @@ body.two-sidebars #sidebar-first,
+ #main-header #logo {
+   float: left;
+ }
+-
+ #main-header h1 {
+   display: inline;
+ }
+-
+ #main-header nav h2 {
+   display: none;
+ }
+@@ -187,12 +192,11 @@ body.two-sidebars #sidebar-first,
+ 	behavior: url(http://dev.samsara.gotpantheon.com/sites/all/themes/samsara_html5/css/PIE.htc);
+ 	
+ }
+-
+-.front .center-wrapper .panel-pane{
++.front .cen
++-wrapper .panel-pane{
+ 	background: url('../images/bg-transparent.png');
+ 	color:#FFF;
+ }
+-
+ .front .center-wrapper h2.pane-title{
+ 	background:#26261B;
+ 	padding:13px 17px;
+@@ -202,73 +206,58 @@ body.two-sidebars #sidebar-first,
+ 	margin:0;
+ 	font-family:prenton, sans-serif !important;
+ }
+-
+ .front .center-wrapper .pane-content{
+ 	padding:16px 17px;
+ 	color:#C5C5B1;
+ }
+-
+ .front .center-wrapper .panel-panel{
+ 	width:460px;
+ }	
+-	
+ .front .center-wrapper .panel-col-last{
+ 	margin-left:20px;
+ }	
+-
+ .front .center-wrapper .inside,
+ .view-footer p {
+ 	margin:0;
+ }
+-
+ .views-row{
+ 	padding-bottom:12px;
+ 	margin-bottom:12px;
+ 	border-bottom: 1px solid #CCC;	
+ }	
+-
+ .views-row-last,
+ .view-homepage-slideshow .views-row{
+ 	padding:0;
+ 	margin:0;
+ 	border:0 !important;
+ }
+-
+ .view-footer{
+ 	margin-top:15px;
+ }
+-
+ .typekit-badge{
+ 	display:none !important;
+ }	
+ 	
+ /*Screenings Side */
+ 
+-
+ #onecol_left .views-row{
+ 	border-bottom:1px solid #C2B6A8;
+ }
+-
+-
+ #onecol_left .views-field{
+ 	margin-bottom:5px;
+ }
+-
+ #onecol_left .views-field-field-event-date h2,
+ .not-front .view-samsara-credits .views-field-title h2 a{
+ 	font-family: minion-pro,sans-serif;
+ 	font-size:32px;
+ 	color:#000;
+ }
+-
+ .view-samsara-credits .views-field-field-bio-role-samsara{
+ 	color:#DA9315;
+ }
+-
+ .view-samsara-credits .views-field-field-bio-picture{
+ 	margin:12px 0 5px;
+ }
+-
+ #onecol_left .views-field-field-event-date h2 span{
+ 	font-size:24px !important;
+ }
+@@ -279,23 +268,18 @@ body.two-sidebars #sidebar-first,
+ 	margin:10px 0 7px;
+ 	color:#DA9315;
+ }
+-
+ .view-screenings td{
+ 	width:33%;
+ }
+-
+ .view-screenings td.col-1{
+ 	padding-right:5px;
+ }
+- 
+ .view-screenings td.col-2{
+ 	padding:0 5px;
+ }
+-
+ .view-screenings td.col-3{
+ 	padding-left:5px;
+ }
+-
+ .front .view-footer a{
+ 	padding:5px 8px;
+ 	background:#DA9315;
+@@ -303,7 +287,6 @@ body.two-sidebars #sidebar-first,
+ 	font-size:13px;
+ 	text-transform:uppercase;
+ }
+-
+ .front .view-footer a:hover{
+ 	background:#CD8911;
+ }
+@@ -414,24 +397,19 @@ body.two-sidebars #sidebar-first,
+ 	padding:0;
+ 	border:0 none;
+ }
+-
+ .samsara-list .views-row{
+ 	margin-bottom:4px;
+ }
+-
+ .samsara-list .column{
+ 	float:left;
+-	width:220px;
++	width:200px;
+ }
+-
+ .samsara-list .column-right{
+ 	margin-left:25px;
+ }
+-
+ .country-wrapper{
+ 	margin-bottom:25px;
+ }
+-
+ .samsara-list h3{
+ 	padding-left:22px;
+ 	margin:3px 0;
+@@ -439,7 +417,6 @@ body.two-sidebars #sidebar-first,
+ 	font-size:16px;
+ 	color:#434338;
+ }
+-
+ .samsara-list .field-content a{
+     color:#434338;
+ 	padding:2px 10px 0 22px;
+@@ -449,13 +426,11 @@ body.two-sidebars #sidebar-first,
+ 	line-height:18px;
+ 	display:inline-block;
+ }
+-
+ .samsara-list .field-content a:hover{
+ 	background-position: 0 -52px;
+ 	text-decoration:none;
+ 	color:#DA9315;
+ }
+-
+ #onecol_left .view-header h1{
+ 	padding-left:22px;
+ 	margin:10px 0 30px;
+@@ -463,16 +438,25 @@ body.two-sidebars #sidebar-first,
+ 	font-weight:bold;
+ 	text-transform:uppercase;
+ }
+-
+-
+ .zmaps-feature-highlight-link-activated {
+   color:#DA9315 ! important;
+ }
++.featured-in {
++  display: inline-block;
++  background-color: #404035;
++  font-size: 11px;
++  color: #FFF;
++  text-transform: uppercase;
++  padding: 0 8px;
++}
++.featured-in span {
++  color: #DA9315;
++  font-size: 11px;
++}
+ 
+ /* caption style */
+ 
+ .pane-node-body div.caption-inner {
+-  width: 420px ! important;
+ }
+ div.caption-inner {
+     background: none;
+@@ -510,7 +494,6 @@ div.caption-center .caption-inner {
+ #imageDataContainer{
+ 	background:transparent !important;
+ }
+-
+ #bottomNavClose{
+ 	margin-top:-480px;
+ 	margin-right:-8px;
+@@ -525,39 +508,37 @@ div.caption-center .caption-inner {
+ 	float:right;
+ 	margin:15px 15px 0 0;
+ }
+-
+ .view-item {
+ 	float:left;
+ 	display:block; 
+ 	margin-right:10px;
+ }
+-
+ .view-item a{
+ 	display:block;
+ 	width:102px;
+ 	height:20px;
+ 	background:transparent url('../images/sprite-view.png') no-repeat 0 -38px;
+ }
+-
+ .map-view-item a{
+ 	background-position:-115px -38px;
+ }
+-
+ .view-item a:hover,
+ .view-item a.active{
+ 	background-position:0 0;	
+ }
+-	
+ .map-view-item a:hover,
+ .map-view-item a.active,
+ .zmaps-feature-highlight-link-activated {
+ 	background-position:-115px 0;	
+ }	
+-
+ /* hacckin it */
+-.cboxLoadedContent {
+-  padding: 5px;
+-	background: transparent url('../images/bg-transparent-white.png');
++#colorbox div,
++#colorbox {
++  -webkit-box-sizing : content-box;
++  -moz-box-sizing : content-box;
++  -o-box-sizing : content-box;
++  box-sizing : content-box;
++}
++#onecol_left img {
++  margin-bottom: 1em;
+ }
+-
+-	
